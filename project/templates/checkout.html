@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - VedaAI{% endblock %}
+
+{% block content %}
+<div class="container checkout-container">
+    <h2>Checkout</h2>
+    
+    <div class="checkout-content">
+        <div class="checkout-form">
+            <form method="POST" action="{{ url_for('checkout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="checkout-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+                    <div class="form-group">
+                        <textarea name="address" rows="4" placeholder="Enter your complete delivery address" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="checkout-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="cash_on_delivery" checked>
+                            <div class="option-content">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="upi">
+                            <div class="option-content">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>UPI</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="card">
+                            <div class="option-content">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Credit/Debit Card</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+            </form>
+        </div>
+        
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-items">
+                {% for item in cart_items %}
+                <div class="summary-item">
+                    <span>{{ item.name }} ({{ item.quantity }}x)</span>
+                    <span>₹{{ "%.2f"|format(item.subtotal) }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <hr>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span class="free-delivery">FREE</span>
+            </div>
+            <hr>
+            <div class="summary-row total">
+                <strong>Total Amount</strong>
+                <strong>₹{{ "%.2f"|format(total) }}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

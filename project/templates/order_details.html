@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details - VedaAI{% endblock %}
+
+{% block content %}
+<div class="container order-details-container">
+    <div class="order-details-header">
+        <h2>Order #{{ order.id }}</h2>
+        <div class="order-status status-{{ order.status }}">
+            {{ order.status|upper }}
+        </div>
+    </div>
+    
+    <div class="order-details-content">
+        <div class="order-info-card">
+            <h3>Order Information</h3>
+            <div class="info-row">
+                <span class="label">Order Date:</span>
+                <span>{{ order.created_at.strftime('%B %d, %Y at %I:%M %p') }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Payment Method:</span>
+                <span>{{ order.payment_method|replace('_', ' ')|title }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Delivery Address:</span>
+                <span>{{ order.delivery_address }}</span>
+            </div>
+        </div>
+        
+        <div class="order-items-card">
+            <h3>Order Items</h3>
+            <div class="order-items-list">
+                {% for item in items %}
+                <div class="order-item">
+                    <div class="item-name">
+                        <strong>{{ item.name }}</strong>
+                        <span class="item-unit">{{ item.unit }}</span>
+                    </div>
+                    <div class="item-quantity">Qty: {{ item.quantity }}</div>
+                    <div class="item-price">₹{{ "%.2f"|format(item.price * item.quantity) }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <hr>
+            <div class="order-total-row">
+                <strong>Total Amount</strong>
+                <strong>₹{{ "%.2f"|format(order.total_amount) }}</strong>
+            </div>
+        </div>
+    </div>
+    
+    <div class="order-actions">
+        <a href="{{ url_for('orders') }}" class="btn btn-secondary">Back to Orders</a>
+    </div>
+</div>
+{% endblock %}

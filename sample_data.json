@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Fresh Milk 1L",
+    "description": "Dairy milk, full cream",
+    "price": 1.49,
+    "stock": 50,
+    "image": "/static/images/milk.jpg",
+    "tags": "dairy,milk,beverages"
+  },
+  {
+    "id": 2,
+    "name": "Brown Bread Loaf",
+    "description": "Whole wheat bread",
+    "price": 0.99,
+    "stock": 40,
+    "image": "/static/images/bread.jpg",
+    "tags": "bakery,bread"
+  },
+  {
+    "id": 3,
+    "name": "Bananas (1kg)",
+    "description": "Fresh bananas",
+    "price": 1.29,
+    "stock": 80,
+    "image": "/static/images/banana.jpg",
+    "tags": "fruit,produce"
+  },
+  {
+    "id": 4,
+    "name": "Eggs (12)",
+    "description": "Free range eggs, dozen",
+    "price": 2.99,
+    "stock": 60,
+    "image": "/static/images/eggs.jpg",
+    "tags": "dairy,eggs"
+  }
+]

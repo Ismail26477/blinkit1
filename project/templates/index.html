@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h2>Fresh Groceries Delivered in Minutes</h2>
+            <p>Get farm-fresh groceries and daily essentials delivered to your doorstep. Quality guaranteed, happiness delivered!</p>
+            <div class="hero-features">
+                <div class="feature-badge">
+                    <i class="fas fa-clock"></i>
+                    <span>10 Min Delivery</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span>100% Fresh</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Quality Assured</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="categories-section">
+    <div class="container">
+        <h3>Shop by Category</h3>
+        <div class="categories-scroll">
+            <a href="{{ url_for('index') }}" class="category-card {% if not request.args.get('category') %}active{% endif %}">
+                <div class="category-icon">🛒</div>
+                <span>All</span>
+            </a>
+            {% for category in categories %}
+            <a href="{{ url_for('index', category=category.id) }}" class="category-card {% if request.args.get('category')|int == category.id %}active{% endif %}">
+                <div class="category-icon">{{ category.icon }}</div>
+                <span>{{ category.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="products-section">
+    <div class="container">
+        {% if search_query %}
+        <h3>Search Results for "{{ search_query }}"</h3>
+        {% elif request.args.get('category') %}
+        <h3>{{ products[0].category_name if products else 'Products' }}</h3>
+        {% else %}
+        <h3>Popular Products</h3>
+        {% endif %}
+        
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div class="placeholder-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h4>{{ product.name }}</h4>
+                    <p class="product-unit">{{ product.unit }}</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹{{ "%.2f"|format(product.price) }}</div>
+                        {% if session.user_id %}
+                        <button class="btn-add-cart" onclick="addToCart({{ product.id }})">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn-add-cart">
+                            <i class="fas fa-plus"></i> ADD
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <p>No products found</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

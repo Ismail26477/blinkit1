@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Your cart</h2>
+  <form action="/cart/update" method="post">
+    <table class="cart-table">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td>{{ it.product.name }}</td>
+            <td><input name="qty_{{ it.product.id }}" value="{{ it.qty }}" type="number" min="0" /></td>
+            <td>${{ '%.2f'|format(it.line_total) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="cart-footer">
+      <strong>Total: ${{ '%.2f'|format(total) }}</strong>
+      <button type="submit">Update</button>
+      <a class="btn" href="/checkout">Proceed to checkout</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Checkout</h2>
+  <p>Simple checkout placeholder — fill in address & payment integration later.</p>
+  <form method="post">
+    <label>Delivery address</label>
+    <input name="address" required />
+    <label>Payment method</label>
+    <select name="payment">
+      <option>Cash on Delivery</option>
+      <option>Mock Card</option>
+    </select>
+    <button type="submit">Place order</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="product-detail">
+    <img src="{{ product.image or '/static/images/placeholder.png' }}" alt="{{ product.name }}">
+    <div class="product-info">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <div class="price">${{ '%.2f'|format(product.price) }}</div>
+      <form action="/cart/add/{{ product.id }}" method="post">
+        <input type="number" name="qty" value="1" min="1" />
+        <button type="submit">Add to cart</button>
+      </form>
+    </div>
+  </div>
+
+  {% if recommendations %}
+    <h3>Recommended for you</h3>
+    <div class="products-grid">
+      {% for r in recommendations %}
+        <div class="card">
+          <a href="/product/{{ r.id }}">
+    <img src="{{ product.image or '/static/images/placeholder.png' }}" alt="{{ product.name }}">
+
+
+    <h4>{{ r.name }}</h4>
+          </a>
+          <div class="price">${{ '%.2f'|format(r.price) }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
